@@ -1,0 +1,15 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes: [mongo-data:/data/db]
+  app:
+    build: .
+    ports: ["5000:5000"]
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/quizarena
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET to 32+ random characters}
+      CLIENT_ORIGIN: http://localhost:5000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on: [mongo]
+volumes:
+  mongo-data:
